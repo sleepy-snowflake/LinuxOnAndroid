@@ -96,6 +96,7 @@ fun ContainerDetailScreen(
     onDismissUpgradeState: () -> Unit = {},
     onExportContainer: (contentResolver: ContentResolver, uri: Uri, containerId: String) -> Unit = { _, _, _ -> },
     onImportContainer: (contentResolver: ContentResolver, uri: Uri, containerId: String) -> Unit = { _, _, _ -> },
+    onRenameContainer: (newName: String, containerId: String) -> Unit = { _, _ -> },
     onDismissBackupStatus: () -> Unit = {},
     onToggleBindSdCard: () -> Unit = {},
     onChangeRootPassword: (password: String, containerId: String) -> Unit = { _, _ -> },
@@ -334,6 +335,7 @@ fun ContainerDetailScreen(
                         onToggleVncLanAccess = { enabled -> onToggleVncLanAccess(container.id, enabled) },
                         onRegenerateVncPassword = { onRegenerateVncPassword(container.id) },
                         onSetVncPassword = { pwd -> onSetVncPassword(pwd, container.id) },
+                        onRenameContainer = { newName -> onRenameContainer(newName, container.id) },
                         onDeleteContainer = { onDeleteContainer(container.id) }
                     )
                 }
