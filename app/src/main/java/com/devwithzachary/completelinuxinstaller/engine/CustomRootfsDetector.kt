@@ -130,7 +130,8 @@ object CustomRootfsDetector {
                 "debian", "raspbian", "devuan", "parrot" -> return DistroCatalog.DEBIAN_13
                 "alpine", "postmarketos" -> return DistroCatalog.ALPINE_3_25
                 "arch", "archarm", "manjaro", "endeavouros", "cachyos", "artix" -> return DistroCatalog.ARCH_ARM
-                "fedora", "rhel", "centos", "rocky", "almalinux", "nobara" -> return DistroCatalog.FEDORA_45
+                "rocky" -> return DistroCatalog.ROCKY_8_10
+                "fedora", "rhel", "centos", "almalinux", "nobara" -> return DistroCatalog.FEDORA_45
                 "void" -> return DistroCatalog.VOID_ROLLING
             }
         }

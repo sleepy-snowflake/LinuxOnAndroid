@@ -9,12 +9,13 @@ class DistroCatalogTest {
     @Test
     fun testAllDistros_containsExpectedDistros() {
         val distros = DistroCatalog.ALL_DISTROS
-        assertEquals(8, distros.size)
+        assertEquals(9, distros.size)
 
         val ids = distros.map { it.id }
         assertTrue("Must contain ubuntu_26_04", ids.contains("ubuntu_26_04"))
         assertTrue("Must contain debian_13", ids.contains("debian_13"))
         assertTrue("Must contain fedora_45", ids.contains("fedora_45"))
+        assertTrue("Must contain rocky_8_10", ids.contains("rocky_8_10"))
         assertTrue("Must contain alpine_3_25", ids.contains("alpine_3_25"))
         assertTrue("Must contain arch_arm", ids.contains("arch_arm"))
         assertTrue("Must contain kali_rolling", ids.contains("kali_rolling"))
@@ -56,6 +57,7 @@ class DistroCatalogTest {
         assertEquals(PackageManagerType.APT, DistroCatalog.UBUNTU_26_04.packageManager)
         assertEquals(PackageManagerType.APT, DistroCatalog.DEBIAN_12.packageManager)
         assertEquals(PackageManagerType.DNF, DistroCatalog.FEDORA_44.packageManager)
+        assertEquals(PackageManagerType.DNF, DistroCatalog.ROCKY_8_10.packageManager)
         assertEquals(PackageManagerType.APK, DistroCatalog.ALPINE_3_21.packageManager)
         assertEquals(PackageManagerType.PACMAN, DistroCatalog.ARCH_ARM.packageManager)
         assertEquals(PackageManagerType.APT, DistroCatalog.KALI_ROLLING.packageManager)
@@ -553,6 +555,7 @@ class DistroCatalogTest {
             DistroCatalog.ALPINE_3_25,
             DistroCatalog.VOID_ROLLING,
             DistroCatalog.FEDORA_45,
+            DistroCatalog.ROCKY_8_10,
             DistroCatalog.KALI_ROLLING,
             DistroCatalog.TRISQUEL_11
         )
@@ -606,6 +609,60 @@ class DistroCatalogTest {
         assertTrue("Trisquel libreoffice_suite must target aramo-updates", libreofficeInstall!!.contains("-t aramo-updates libreoffice"))
 
         assertEquals("Trisquel xfce_desktop version must be 7", 7, trisquel.getSoftwarePackageVersion("xfce_desktop"))
+    }
+
+    @Test
+    fun testRockyLinux810_configurationAndOverrides() {
+        val rocky = DistroCatalog.ROCKY_8_10
+        assertEquals("rocky_8_10", rocky.id)
+        assertEquals("Rocky Linux 8.10", rocky.name)
+        assertEquals("8.10", rocky.version)
+        assertEquals(PackageManagerType.DNF, rocky.packageManager)
+        assertEquals("/bin/bash", rocky.defaultShell)
+
+        val arm64Url = rocky.getDownloadUrl(SystemArchitecture.ARM64)
+        assertNotNull("Rocky must have ARM64 download URL", arm64Url)
+        assertTrue("Rocky ARM64 URL must point to dl.rockylinux.org", arm64Url!!.startsWith("https://dl.rockylinux.org/pub/rocky/8/images/aarch64/"))
+        assertTrue("Rocky ARM64 URL must be a tar.xz container image", arm64Url.endsWith(".tar.xz"))
+
+        val x86Url = rocky.getDownloadUrl(SystemArchitecture.X86_64)
+        assertNotNull("Rocky must have x86_64 download URL", x86Url)
+        assertTrue("Rocky x86_64 URL must point to dl.rockylinux.org", x86Url!!.startsWith("https://dl.rockylinux.org/pub/rocky/8/images/x86_64/"))
+        assertNull("Rocky has no ARMv7 build", rocky.getDownloadUrl(SystemArchitecture.ARMV7))
+
+        val script = rocky.buildFirstLaunchSetupScript("rockyRoot", "rockyUser", "rockyPass", true)
+        assertTrue("Script must bootstrap dnf from microdnf", script.contains("microdnf install -y dnf"))
+        assertTrue("Script must enable EPEL", script.contains("epel-release"))
+        assertTrue("Script must disable SELinux", script.contains("SELINUX=disabled"))
+        assertTrue("Script must configure rockyUser in sudoers.d", script.contains("sudoers.d/rockyUser"))
+        assertTrue("Script must configure wheel group", script.contains("wheel"))
+
+        val xfceInstall = rocky.getSoftwarePackageInstallCommand("xfce_desktop")
+        assertNotNull("Rocky xfce install command must exist", xfceInstall)
+        assertTrue("Rocky xfce install must use dnf", xfceInstall!!.contains("dnf install -y xfce4-session"))
+        assertTrue("Rocky xfce install must use EPEL Thunar package name", xfceInstall.contains("Thunar"))
+        assertTrue("Rocky xfce install must install tigervnc-server", xfceInstall.contains("tigervnc-server"))
+        assertTrue("Rocky xfce install must deploy TigerVNC wrapper", xfceInstall.contains("TigerVNC server wrapper for PRoot environments"))
+
+        val androidInstall = rocky.getSoftwarePackageInstallCommand("android_dev")
+        assertNotNull(androidInstall)
+        assertTrue("Rocky android install must use java-17-openjdk-headless", androidInstall!!.contains("java-17-openjdk-headless"))
+        assertFalse("Rocky android install must not use Fedora-only java-latest", androidInstall.contains("java-latest-openjdk-headless"))
+
+        val dockerInstall = rocky.getSoftwarePackageInstallCommand("docker_tools")
+        assertNotNull(dockerInstall)
+        assertTrue("Rocky docker install must install python3.11 for udocker", dockerInstall!!.contains("python3.11"))
+        assertTrue("Rocky docker install must include COMMON_DOCKER_WRAPPER", dockerInstall.contains("/etc/udocker.conf"))
+        assertTrue("Rocky docker install must include pip", dockerInstall.contains("pip"))
+
+        val webTerminalInstall = rocky.getSoftwarePackageInstallCommand("web_terminal")
+        assertNotNull(webTerminalInstall)
+        assertTrue("Rocky web_terminal must install ttyd from EPEL", webTerminalInstall!!.contains("ttyd"))
+        assertTrue("Rocky web_terminal must keep the ttyd binary fallback", webTerminalInstall.contains("sha256sum -c"))
+
+        val xfceLaunch = rocky.getSoftwarePackageLaunchCommand("xfce_desktop")
+        assertNotNull("Rocky xfce launch command must exist", xfceLaunch)
+        assertTrue("Rocky xfce launch command must start vncserver on :1", xfceLaunch!!.contains("vncserver :1"))
     }
 }
 

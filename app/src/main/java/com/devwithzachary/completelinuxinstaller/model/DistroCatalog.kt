@@ -6,6 +6,7 @@ import com.devwithzachary.completelinuxinstaller.model.distros.ArchDistro
 import com.devwithzachary.completelinuxinstaller.model.distros.DebianDistro
 import com.devwithzachary.completelinuxinstaller.model.distros.FedoraDistro
 import com.devwithzachary.completelinuxinstaller.model.distros.KaliDistro
+import com.devwithzachary.completelinuxinstaller.model.distros.RockyDistro
 import com.devwithzachary.completelinuxinstaller.model.distros.TrisquelDistro
 import com.devwithzachary.completelinuxinstaller.model.distros.UbuntuDistro
 import com.devwithzachary.completelinuxinstaller.model.distros.VoidDistro
@@ -179,12 +180,14 @@ object DistroCatalog {
     val VOID_ROLLING = VoidDistro
     val FEDORA_45 = FedoraDistro
     val FEDORA_44 = FedoraDistro
+    val ROCKY_8_10 = RockyDistro
     val TRISQUEL_11 = TrisquelDistro
 
     val ALL_DISTROS = listOf(
         UBUNTU_26_04,
         DEBIAN_13,
         FEDORA_45,
+        ROCKY_8_10,
         ALPINE_3_25,
         ARCH_ARM,
         KALI_ROLLING,

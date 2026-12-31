@@ -34,7 +34,7 @@ print_usage() {
     echo "  $0 --all [DEVICE_ID]                     Run both URL integrity tests and live device install tests"
     echo "  $0 --help                                Show this help message"
     echo ""
-    echo "Supported Distro IDs: ubuntu_26_04, debian_13, fedora_45, alpine_3_25, arch_arm, kali_rolling, void_rolling, trisquel_11"
+    echo "Supported Distro IDs: ubuntu_26_04, debian_13, fedora_45, rocky_8_10, alpine_3_25, arch_arm, kali_rolling, void_rolling, trisquel_11"
 }
 
 # Parse command line arguments
@@ -95,6 +95,8 @@ DISTRO_URLS=(
     "debian_13|Debian 13 Trixie|ARMV7|https://doi-janky.infosiftr.net/job/tianon/job/debuerreotype/job/arm32v7/lastSuccessfulBuild/artifact/trixie/rootfs.tar.xz|xz"
     "fedora_45|Fedora 45|ARM64|https://download.fedoraproject.org/pub/fedora/linux/releases/45/Container/aarch64/images/Fedora-WSL-Base-45-1.4.aarch64.wsl|tar"
     "fedora_45|Fedora 45|X86_64|https://download.fedoraproject.org/pub/fedora/linux/releases/45/Container/x86_64/images/Fedora-WSL-Base-45-1.4.x86_64.wsl|tar"
+    "rocky_8_10|Rocky Linux 8.10|ARM64|https://dl.rockylinux.org/pub/rocky/8/images/aarch64/Rocky-8-Container-Minimal-8.10-20240528.0.aarch64.tar.xz|xz"
+    "rocky_8_10|Rocky Linux 8.10|X86_64|https://dl.rockylinux.org/pub/rocky/8/images/x86_64/Rocky-8-Container-Minimal-8.10-20240528.0.x86_64.tar.xz|xz"
     "alpine_3_25|Alpine Linux 3.25|ARM64|https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.1-aarch64.tar.gz|gzip"
     "alpine_3_25|Alpine Linux 3.25|X86_64|https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.1-x86_64.tar.gz|gzip"
     "alpine_3_25|Alpine Linux 3.25|ARMV7|https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/alpine-minirootfs-3.25.1-armv7.tar.gz|gzip"
@@ -208,6 +210,7 @@ run_device_tests() {
         "ubuntu_26_04|Ubuntu 26.04 LTS|https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04-base-arm64.tar.gz|ubuntu.tar.gz|-xzf|/bin/cat /etc/os-release|Ubuntu"
         "debian_13|Debian 13 Trixie|https://doi-janky.infosiftr.net/job/tianon/job/debuerreotype/job/arm64v8/lastSuccessfulBuild/artifact/trixie/rootfs.tar.xz|debian.tar.xz|-xJf|/bin/cat /etc/debian_version|13"
         "fedora_45|Fedora 45|https://download.fedoraproject.org/pub/fedora/linux/releases/45/Container/aarch64/images/Fedora-WSL-Base-45-1.4.aarch64.wsl|fedora.wsl|-xzf|/bin/cat /etc/fedora-release|45"
+        "rocky_8_10|Rocky Linux 8.10|https://dl.rockylinux.org/pub/rocky/8/images/aarch64/Rocky-8-Container-Minimal-8.10-20240528.0.aarch64.tar.xz|rocky.tar.xz|-xJf|/bin/cat /etc/os-release|Rocky"
         "alpine_3_25|Alpine Linux 3.25|https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.1-aarch64.tar.gz|alpine.tar.gz|-xzf|/bin/cat /etc/alpine-release|3.25"
         "arch_arm|Arch Linux ARM|http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz|arch.tar.gz|-xzf|/bin/cat /etc/os-release|Arch"
         "kali_rolling|Kali Rolling|https://kali.download/nethunter-images/current/rootfs/kali-nethunter-rootfs-minimal-arm64.tar.xz|kali.tar.xz|-xJf|/bin/cat /etc/os-release|Kali"

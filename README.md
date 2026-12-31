@@ -18,7 +18,7 @@
   </p>
 </div>
 
-**Complete Linux Installer** is an open-source Android application designed to download, provision, and run full-featured Linux distributions (including Ubuntu 26.04 LTS, Debian 13, Fedora 45, Alpine Linux 3.24, Arch Linux ARM, Kali Linux, Void Linux, and Trisquel 11 LTS) natively on Android devices **without requiring root permissions**.
+**Complete Linux Installer** is an open-source Android application designed to download, provision, and run full-featured Linux distributions (including Ubuntu 26.04 LTS, Debian 13, Fedora 45, Rocky Linux 8.10, Alpine Linux 3.24, Arch Linux ARM, Kali Linux, Void Linux, and Trisquel 11 LTS) natively on Android devices **without requiring root permissions**.
 
 > [!TIP]
 > 📲 **Now Live on F-Droid & Google Play!**  
@@ -80,10 +80,11 @@ Powered by a native **PRoot** user-space engine, a multi-session **POSIX PTY ter
 ## 🚀 Key Features
 
 * **🔒 100% Rootless & Completely Isolated**: Runs entirely in Android user-space using PRoot ptrace system call interception. Zero root access, unlocked bootloaders, or Android system partition modifications required. Safe and sandboxed without touching your personal files or host OS.
-* **🐧 Multi-Distribution Linux Catalog**: Install and switch between 7 distinct Linux distributions tailored for different performance profiles and use cases:
+* **🐧 Multi-Distribution Linux Catalog**: Install and switch between 9 distinct Linux distributions tailored for different performance profiles and use cases:
   * **Ubuntu 26.04 LTS**: Official base LTS environment with APT package management.
   * **Debian 13**: Ultra-stable lightweight alternative (Trixie) with vast software repositories.
   * **Fedora 45**: Modern Red Hat-family distribution powered by the `dnf` package manager.
+  * **Rocky Linux 8.10**: RHEL 8-compatible enterprise distribution powered by the `dnf` package manager (ARM64 and x86_64, no ARMv7).
   * **Alpine Linux 3.24**: Minimalist musl/busybox environment (~10MB rootfs) with instant boot times and tiny memory footprint.
   * **Arch Linux ARM**: Bleeding-edge rolling release environment powered by the `pacman` package manager.
   * **Kali Linux CLI Tools**: Specialized security auditing and penetration testing tools environment.
@@ -158,7 +159,7 @@ Interactive terminal applications (like `vim`, `htop`, `tmux`, `bash`) require a
 
 ### 3. Multi-Container Rootfs Provisioning & Management (`ContainerManager.kt`)
 * Provisions and manages multiple independent container directories side-by-side.
-* Extracts minimal distribution archives (Ubuntu, Debian, Fedora, Alpine, Arch, Kali, Void) using native streaming extractors with hard-link translation.
+* Extracts minimal distribution archives (Ubuntu, Debian, Fedora, Rocky, Alpine, Arch, Kali, Void) using native streaming extractors with hard-link translation.
 * Automatically configures guest networking, public DNS resolvers (`/etc/resolv.conf`), hostname binding (`user@ContainerName`), and cross-distribution user provisioning (`/etc/passwd`, `/etc/group`, `/etc/shadow`).
 * Accurately tracks per-container disk consumption across hard links (`du -sk`) and scopes process monitoring and active port detection strictly to each container.
 
@@ -173,6 +174,7 @@ Complete Linux Installer provisions environments using official root filesystem 
 | **Ubuntu Base** | **Canonical Ltd.** | Official minimal base rootfs tarballs for Ubuntu Linux. | [Ubuntu Base Releases](https://cdimage.ubuntu.com/ubuntu-base/) |
 | **Debian** | **Debian Project / debuerreotype** | Reproducible, official Debian container rootfs pipeline maintained by the Debian cloud team. | [debuerreotype Releases](https://github.com/debuerreotype/docker-debian-artifacts) / [Debian](https://www.debian.org/) |
 | **Fedora Linux** | **Fedora Project** | Official minimal container base rootfs images powered by the DNF package manager. | [Fedora Container Base](https://fedoraproject.org/) |
+| **Rocky Linux 8.10** | **Rocky Enterprise Software Foundation** | Official RHEL 8-compatible Container-Minimal rootfs images with DNF package management. | [Rocky Linux Downloads](https://rockylinux.org/) |
 | **Alpine Linux** | **Alpine Linux Development Team** | Official ultra-lightweight Alpine Linux minirootfs tarballs. | [Alpine Linux Releases](https://alpinelinux.org/downloads/) |
 | **Arch Linux ARM** | **Arch Linux ARM Project** | Official rolling base rootfs images for ARM architectures. | [Arch Linux ARM](https://archlinuxarm.org/) |
 | **Kali Linux** | **Offensive Security / Kali Linux Team** | Official NetHunter minimal rootfs images with Kali Linux repositories. | [Kali Linux](https://www.kali.org/) / [Kali NetHunter Images](https://kali.download/nethunter-images/) |
@@ -257,7 +259,7 @@ To verify that download mirrors, archive hashes, and PRoot runtime execution rem
 ### 1. First-Launch Welcome & Distro Setup Wizard
 1. On first launch, the **Welcome Screen** introduces the container architecture, rootless virtualization, and multi-container capabilities.
 2. Tap **Get Started** to enter the **Setup Wizard**.
-3. Choose your distribution from the catalog (Ubuntu 26.04 LTS, Debian 13, Fedora 45, Alpine Linux 3.24, Arch Linux ARM, Kali Linux CLI, or Void Linux) and select your target architecture.
+3. Choose your distribution from the catalog (Ubuntu 26.04 LTS, Debian 13, Fedora 45, Rocky Linux 8.10, Alpine Linux 3.24, Arch Linux ARM, Kali Linux CLI, or Void Linux) and select your target architecture.
 4. Tap **Download & Install RootFS** to automatically stream, verify, unpack, and provision your initial container.
 
 ### 2. Concurrent Multi-Tab Terminal Workflows
